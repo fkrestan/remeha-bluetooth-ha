@@ -93,6 +93,10 @@ EXTRAS: tuple[Extra, ...] = (
     Extra("legionella_duration", "Anti-legionella duration", "Duur anti-legionella", "DP410",
           0x3680, 1, "u16", 1, "min", "duration", None, precision=0, diagnostic=True,
           default=True),
+    # DM009 reports the effective mode, independent of the selected weekly program
+    # and of the optional writable DP200 control. Mode 2 is Off for DHW.
+    _enum("dhw_mode", "Hot water operating mode", "Bedrijfsmodus warm water", "DM009",
+          0x560E, 1, {**ZONE_MODE, 2: "off"}),
     _enum("dhw_activity", "Hot water activity", "Activiteit warm water", "DM019",
           0x560F, 1, ZONE_ACTIVITY),
     # --- power ---
@@ -188,6 +192,16 @@ EXTRAS: tuple[Extra, ...] = (
     _count("energy_consumed_standby", "Standby electricity used", "Stand-by stroomverbruik",
            "AC032", 0x50DA, 0, 1, "kWh", "energy", diagnostic=True),
     # --- counters ---
+    # EHC-08: a valve cycle can span multiple compressor starts (e.g. defrost)
+    # or none when switching from space heating with the compressor running.
+    _count("dhw_valve_cycles", "Hot water valve cycles", "Schakelingen driewegklep warm water",
+           "DC002", 0x560A),
+    _count("dhw_valve_hours", "Hot water valve hours", "Uren driewegklep warm water",
+           "DC003", 0x560B, unit="h", dc="duration"),
+    _count("dhw_compressor_starts", "Hot water compressor starts", "Compressorstarts warm water",
+           "DC004", 0x560C),
+    _count("dhw_compressor_hours", "Hot water compressor hours", "Draaiuren compressor warm water",
+           "DC005", 0x560D, unit="h", dc="duration"),
     _count("compressor_hours", "Compressor hours", "Draaiuren compressor", "PC003",
            0x530C, unit="h", dc="duration"),
     _count("compressor_starts", "Compressor starts", "Starts compressor", "PC002", 0x530B),

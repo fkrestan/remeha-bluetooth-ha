@@ -152,6 +152,14 @@ Heat delivered ÷ electricity used = your average COP (also shown as *Average CO
 
 ## Status
 
+In **Advanced**, select *Hot water operating mode* (DM009) and *Hot water activity*
+(DM019) to see whether the stored program is actually in use. The valve counters
+(DC002 cycles, DC003 hours) track time spent in the hot water position separately
+from compressor starts and hours during hot water production (DC004, DC005).
+Use changes over the same interval when comparing these with the overall compressor
+counters (PC002, PC003). These optional readings were checked on an EHC-08 and
+do not require enabling writes.
+
 **Status** shows what the heat pump is doing (the AM012 code from the Remeha app):
 *Heating*, *Hot water*, *Heat demand*, *Standby*, *Pump post-run*, *Frost protection* ...
 **Sub status** (diagnostic) gives the detail, e.g. *Normal internal setpoint* or *Defrost with HP*.
