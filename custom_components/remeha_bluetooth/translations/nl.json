@@ -379,6 +379,29 @@
       "legionella_duration": {
         "name": "Duur anti-legionella"
       },
+      "dhw_mode": {
+        "name": "Bedrijfsmodus warm water",
+        "state": {
+          "scheduling": "Klokprogramma",
+          "manual": "Handmatig",
+          "off": "Uit",
+          "temporary": "Tijdelijk",
+          "external": "Extern",
+          "unknown": "Onbekend"
+        }
+      },
+      "dhw_valve_cycles": {
+        "name": "Schakelingen driewegklep warm water"
+      },
+      "dhw_valve_hours": {
+        "name": "Uren driewegklep warm water"
+      },
+      "dhw_compressor_starts": {
+        "name": "Compressorstarts warm water"
+      },
+      "dhw_compressor_hours": {
+        "name": "Draaiuren compressor warm water"
+      },
       "dhw_activity": {
         "name": "Activiteit warm water",
         "state": {
@@ -712,6 +735,11 @@
         "legionella_start_day": "Startdag anti-legionella (DP430)",
         "legionella_start_time": "Starttijd anti-legionella (DP440)",
         "legionella_duration": "Duur anti-legionella (DP410)",
+        "dhw_mode": "Bedrijfsmodus warm water (DM009)",
+        "dhw_valve_cycles": "Schakelingen driewegklep warm water (DC002)",
+        "dhw_valve_hours": "Uren driewegklep warm water (DC003)",
+        "dhw_compressor_starts": "Compressorstarts warm water (DC004)",
+        "dhw_compressor_hours": "Draaiuren compressor warm water (DC005)",
         "dhw_activity": "Activiteit warm water (DM019)"
       }
     }

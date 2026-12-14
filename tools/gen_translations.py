@@ -183,6 +183,13 @@ ENUM_STATES = {
         },
     },
 }
+for lang, states in ENUM_STATES.items():
+    states["dhw_mode"] = {
+        **CONTROL_STATES[lang]["set_dhw_mode"],
+        "temporary": states["zone_mode"]["temporary"],
+        "external": states["zone_mode"]["external"],
+        "unknown": states["zone_mode"]["unknown"],
+    }
 
 
 def update(path: Path, lang: str) -> None:

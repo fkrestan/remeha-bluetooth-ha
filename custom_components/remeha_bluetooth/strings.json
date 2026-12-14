@@ -379,6 +379,29 @@
       "legionella_duration": {
         "name": "Anti-legionella duration"
       },
+      "dhw_mode": {
+        "name": "Hot water operating mode",
+        "state": {
+          "scheduling": "Schedule",
+          "manual": "Manual",
+          "off": "Off",
+          "temporary": "Temporary",
+          "external": "External",
+          "unknown": "Unknown"
+        }
+      },
+      "dhw_valve_cycles": {
+        "name": "Hot water valve cycles"
+      },
+      "dhw_valve_hours": {
+        "name": "Hot water valve hours"
+      },
+      "dhw_compressor_starts": {
+        "name": "Hot water compressor starts"
+      },
+      "dhw_compressor_hours": {
+        "name": "Hot water compressor hours"
+      },
       "dhw_activity": {
         "name": "Hot water activity",
         "state": {
@@ -712,6 +735,11 @@
         "legionella_start_day": "Anti-legionella start day (DP430)",
         "legionella_start_time": "Anti-legionella start time (DP440)",
         "legionella_duration": "Anti-legionella duration (DP410)",
+        "dhw_mode": "Hot water operating mode (DM009)",
+        "dhw_valve_cycles": "Hot water valve cycles (DC002)",
+        "dhw_valve_hours": "Hot water valve hours (DC003)",
+        "dhw_compressor_starts": "Hot water compressor starts (DC004)",
+        "dhw_compressor_hours": "Hot water compressor hours (DC005)",
         "dhw_activity": "Hot water activity (DM019)"
       }
     }
