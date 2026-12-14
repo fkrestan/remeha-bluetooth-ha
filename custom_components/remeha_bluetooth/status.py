@@ -130,6 +130,9 @@ THREE_WAY_VALVE = {
     2: "none",
 }
 
+# HM004 / HM005: contact position, independent of input function and polarity.
+CONTACT_POSITION = {0: "open", 1: "closed", 2: "off"}
+
 # AM091 (0x50A7:0) SeasonMode
 SEASON_MODE = {
     0: "winter",

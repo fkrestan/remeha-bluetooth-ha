@@ -152,6 +152,11 @@ Heat delivered ÷ electricity used = your average COP (also shown as *Average CO
 
 ## Status
 
+In **Advanced**, *BL1 contact* (HM004) and *BL2 contact* (HM005) report the
+multifunction inputs as `open`, `closed` or `off`. These read-only diagnostics
+show what the controller sees. Whether a contact corresponds to a tariff or a
+blocking request depends on the installation and configured polarity.
+
 In **Advanced**, select *Hot water operating mode* (DM009) and *Hot water activity*
 (DM019) to see whether the stored program is actually in use. The valve counters
 (DC002 cycles, DC003 hours) track time spent in the hot water position separately

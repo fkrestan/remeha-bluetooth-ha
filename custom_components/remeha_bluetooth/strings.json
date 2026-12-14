@@ -250,6 +250,24 @@
       "cop_threshold": {
         "name": "Hybrid COP threshold"
       },
+      "bl1_contact": {
+        "name": "BL1 contact",
+        "state": {
+          "open": "Open",
+          "closed": "Closed",
+          "off": "Off",
+          "unknown": "Unknown"
+        }
+      },
+      "bl2_contact": {
+        "name": "BL2 contact",
+        "state": {
+          "open": "Open",
+          "closed": "Closed",
+          "off": "Off",
+          "unknown": "Unknown"
+        }
+      },
       "three_way_valve": {
         "name": "3-way valve",
         "state": {
@@ -686,6 +704,8 @@
         "fan_speed": "Outdoor fan speed",
         "eev_opening": "Expansion valve opening",
         "seasonal_efficiency": "Seasonal efficiency (AC013 / AC083)",
+        "bl1_contact": "BL1 contact (HM004)",
+        "bl2_contact": "BL2 contact (HM005)",
         "three_way_valve": "3-way valve (AM037)",
         "season_mode": "Season mode (AM091)",
         "odu_operating_mode": "Outdoor unit operating mode",

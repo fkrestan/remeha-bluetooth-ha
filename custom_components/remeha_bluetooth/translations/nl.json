@@ -250,6 +250,24 @@
       "cop_threshold": {
         "name": "COP-drempel hybride"
       },
+      "bl1_contact": {
+        "name": "Contactpositie BL1",
+        "state": {
+          "open": "Open",
+          "closed": "Gesloten",
+          "off": "Uit",
+          "unknown": "Onbekend"
+        }
+      },
+      "bl2_contact": {
+        "name": "Contactpositie BL2",
+        "state": {
+          "open": "Open",
+          "closed": "Gesloten",
+          "off": "Uit",
+          "unknown": "Onbekend"
+        }
+      },
       "three_way_valve": {
         "name": "Driewegklep",
         "state": {
@@ -686,6 +704,8 @@
         "fan_speed": "Ventilatortoerental buitenunit",
         "eev_opening": "Opening expansieventiel",
         "seasonal_efficiency": "Seizoensrendement (AC013 / AC083)",
+        "bl1_contact": "Contactpositie BL1 (HM004)",
+        "bl2_contact": "Contactpositie BL2 (HM005)",
         "three_way_valve": "Driewegklep (AM037)",
         "season_mode": "Seizoensmodus (AM091)",
         "odu_operating_mode": "Bedrijfsmodus buitenunit",

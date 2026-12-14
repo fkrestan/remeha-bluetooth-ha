@@ -160,6 +160,40 @@ async def test_options_tuner_reset_drops_saved_pick(hass):
 
 
 # ---- HA entities: switch, time, time-program sensor --------------------------
+async def test_independent_blocking_contacts(hass):
+    from custom_components.remeha_bluetooth.client import RemehaSession
+
+    entry = _entry({"mode": "advanced", "allow_write": False,
+                    "extras": ["bl1_contact", "bl2_contact"]}, model="EHC-08")
+    entry.add_to_hass(hass)
+    client = MagicMock(is_connected=True, disconnect=AsyncMock())
+    session = RemehaSession(client)
+    session.device_model = "EHC-08"
+    replies = {(1, 0x4304, 0): b"\x01", (1, 0x4305, 0): b"\x01"}
+
+    async def fetch(keys):
+        return {k: replies[k] for k in keys if k in replies}, {}
+
+    def contacts():
+        return [hass.states.get(f"sensor.heat_pump_bl{i}_contact").state for i in (1, 2)]
+
+    with patch.object(session, "_fetch_objects", fetch), patch(
+        "custom_components.remeha_bluetooth.coordinator.async_open_session",
+        AsyncMock(return_value=(client, session)),
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert contacts() == ["closed", "closed"]  # EHC-08 readback
+        replies[1, 0x4304, 0] = b"\x00"
+        replies[1, 0x4305, 0] = b"\x02"
+        await entry.runtime_data.async_refresh()
+        assert contacts() == ["open", "off"]
+        del replies[1, 0x4304, 0]
+        replies[1, 0x4305, 0] = b"\xff"
+        await entry.runtime_data.async_refresh()
+        assert contacts() == ["unknown", "unknown"]
+
+
 VALUES = {"cop": 4.1, "status_code": 3, "substatus_code": 30,
           "set_dhw_enabled": 1, "set_silent_start": 132, "set_silent_end": 36,
           "set_silent_mode": 0, "set_forced_summer": 0}

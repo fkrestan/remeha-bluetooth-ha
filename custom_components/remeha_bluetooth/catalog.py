@@ -14,6 +14,7 @@ from .protocol import uint32
 from .status import (
     ANTI_LEGIONELLA_FREQUENCY,
     ANTI_LEGIONELLA_STATUS,
+    CONTACT_POSITION,
     DAY_OF_WEEK,
     HEATING_MODE,
     SEASON_MODE,
@@ -167,6 +168,10 @@ EXTRAS: tuple[Extra, ...] = (
           0x5147, 1, "u16", 100, None, None, precision=2,
           fallback=(0x508A, 0, "u8", 10)),
     # --- modes ---
+    _enum("bl1_contact", "BL1 contact", "Contactpositie BL1", "HM004",
+          0x4304, 0, CONTACT_POSITION, diagnostic=True),
+    _enum("bl2_contact", "BL2 contact", "Contactpositie BL2", "HM005",
+          0x4305, 0, CONTACT_POSITION, diagnostic=True),
     _enum("three_way_valve", "3-way valve", "Driewegklep", "AM037",
           0x5028, 0, THREE_WAY_VALVE),
     _enum("season_mode", "Season mode", "Seizoensmodus", "AM091",
