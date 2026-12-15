@@ -429,6 +429,48 @@
           "antilegionella": "Anti-legionella",
           "unknown": "Unknown"
         }
+      },
+      "room_influence": {
+        "name": "Room influence"
+      },
+      "zone_heat_up_speed": {
+        "name": "Zone heat-up speed",
+        "state": {
+          "extra_slow": "Extra slow",
+          "slowest": "Slowest",
+          "slower": "Slower",
+          "normal": "Normal",
+          "faster": "Faster",
+          "fastest": "Fastest",
+          "unknown": "Unknown"
+        }
+      },
+      "zone_cool_down_speed": {
+        "name": "Zone cool-down speed",
+        "state": {
+          "slowest": "Slowest",
+          "slower": "Slower",
+          "normal": "Normal",
+          "faster": "Faster",
+          "fastest": "Fastest",
+          "unknown": "Unknown"
+        }
+      },
+      "max_preheat_time": {
+        "name": "Maximum preheat time"
+      },
+      "zone_control_strategy": {
+        "name": "Zone control strategy",
+        "state": {
+          "automatic": "Automatic",
+          "room": "Room temperature",
+          "outdoor": "Outdoor temperature",
+          "outdoor_and_room": "Outdoor and room temperature",
+          "unknown": "Unknown"
+        }
+      },
+      "building_inertia": {
+        "name": "Building thermal inertia"
       }
     },
     "binary_sensor": {
@@ -730,6 +772,12 @@
         "defrost_duration": "Defrost duration (HC010)",
         "heating_curve_slope": "Heating curve slope (CP230)",
         "heating_curve_base": "Heating curve base point (CP210)",
+        "room_influence": "Room influence (CP240)",
+        "zone_heat_up_speed": "Zone heat-up speed (CP730)",
+        "zone_cool_down_speed": "Zone cool-down speed (CP740)",
+        "max_preheat_time": "Maximum preheat time (CP750)",
+        "zone_control_strategy": "Zone control strategy (CP780)",
+        "building_inertia": "Building thermal inertia (AP079)",
         "max_flow_temperature": "Maximum flow temperature (CP000)",
         "low_pressure_warning": "Low water pressure warning (AP058)",
         "compressor_running": "Compressor running (HM008)",

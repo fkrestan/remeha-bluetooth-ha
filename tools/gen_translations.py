@@ -99,6 +99,15 @@ for _l in CONTROL_STATES.values():
 
 ENUM_STATES = {
     "en": {
+        "zone_cool_down_speed": {
+            "slowest": "Slowest", "slower": "Slower", "normal": "Normal",
+            "faster": "Faster", "fastest": "Fastest", "unknown": "Unknown",
+        },
+        "zone_control_strategy": {
+            "automatic": "Automatic", "room": "Room temperature",
+            "outdoor": "Outdoor temperature", "outdoor_and_room": "Outdoor and room temperature",
+            "unknown": "Unknown",
+        },
         "three_way_valve": {
             "ch": "Heating (CH)",
             "dhw": "Hot water (DHW)",
@@ -141,6 +150,15 @@ ENUM_STATES = {
         },
     },
     "nl": {
+        "zone_cool_down_speed": {
+            "slowest": "Langzaamst", "slower": "Langzamer", "normal": "Normaal",
+            "faster": "Sneller", "fastest": "Snelst", "unknown": "Onbekend",
+        },
+        "zone_control_strategy": {
+            "automatic": "Automatisch", "room": "Ruimtetemperatuur",
+            "outdoor": "Buitentemperatuur", "outdoor_and_room": "Buiten- en ruimtetemperatuur",
+            "unknown": "Onbekend",
+        },
         "three_way_valve": {
             "ch": "Verwarmen (CV)",
             "dhw": "Warm water (SWW)",
@@ -183,6 +201,13 @@ ENUM_STATES = {
         },
     },
 }
+
+
+for lang, states in ENUM_STATES.items():
+    states["zone_heat_up_speed"] = {
+        "extra_slow": "Extra langzaam" if lang == "nl" else "Extra slow",
+        **states["zone_cool_down_speed"],
+    }
 
 
 def update(path: Path, lang: str) -> None:

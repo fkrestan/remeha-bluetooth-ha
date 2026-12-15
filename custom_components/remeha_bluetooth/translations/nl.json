@@ -429,6 +429,48 @@
           "antilegionella": "Anti-legionella",
           "unknown": "Onbekend"
         }
+      },
+      "room_influence": {
+        "name": "Ruimte-invloed"
+      },
+      "zone_heat_up_speed": {
+        "name": "Opwarmsnelheid zone",
+        "state": {
+          "extra_slow": "Extra langzaam",
+          "slowest": "Langzaamst",
+          "slower": "Langzamer",
+          "normal": "Normaal",
+          "faster": "Sneller",
+          "fastest": "Snelst",
+          "unknown": "Onbekend"
+        }
+      },
+      "zone_cool_down_speed": {
+        "name": "Afkoelsnelheid zone",
+        "state": {
+          "slowest": "Langzaamst",
+          "slower": "Langzamer",
+          "normal": "Normaal",
+          "faster": "Sneller",
+          "fastest": "Snelst",
+          "unknown": "Onbekend"
+        }
+      },
+      "max_preheat_time": {
+        "name": "Maximale aanwarmtijd"
+      },
+      "zone_control_strategy": {
+        "name": "Regelstrategie zone",
+        "state": {
+          "automatic": "Automatisch",
+          "room": "Ruimtetemperatuur",
+          "outdoor": "Buitentemperatuur",
+          "outdoor_and_room": "Buiten- en ruimtetemperatuur",
+          "unknown": "Onbekend"
+        }
+      },
+      "building_inertia": {
+        "name": "Thermische traagheid gebouw"
       }
     },
     "binary_sensor": {
@@ -730,6 +772,12 @@
         "defrost_duration": "Ontdooiduur (HC010)",
         "heating_curve_slope": "Stooklijn helling (CP230)",
         "heating_curve_base": "Stooklijn voetpunt (CP210)",
+        "room_influence": "Ruimte-invloed (CP240)",
+        "zone_heat_up_speed": "Opwarmsnelheid zone (CP730)",
+        "zone_cool_down_speed": "Afkoelsnelheid zone (CP740)",
+        "max_preheat_time": "Maximale aanwarmtijd (CP750)",
+        "zone_control_strategy": "Regelstrategie zone (CP780)",
+        "building_inertia": "Thermische traagheid gebouw (AP079)",
         "max_flow_temperature": "Maximale aanvoertemperatuur (CP000)",
         "low_pressure_warning": "Waarschuwing lage waterdruk (AP058)",
         "compressor_running": "Compressor aan (HM008)",

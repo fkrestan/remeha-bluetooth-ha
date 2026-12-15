@@ -165,6 +165,13 @@ ZONE_ACTIVITY = {
     3: "antilegionella",
 }
 
+# CP730 has an extra speed at zero; the other five values shift by one.
+ZONE_COOL_DOWN_SPEED = {0: "slowest", 1: "slower", 2: "normal", 3: "faster", 4: "fastest"}
+ZONE_HEAT_UP_SPEED = {0: "extra_slow", **{i + 1: v for i, v in ZONE_COOL_DOWN_SPEED.items()}}
+
+# CP780 (0x3471:1)
+ZONE_CONTROL_STRATEGY = {0: "automatic", 1: "room", 2: "outdoor", 3: "outdoor_and_room"}
+
 # DP004 (0x3604:0) AntiLegionella: how often the hot water tank is disinfected
 ANTI_LEGIONELLA_FREQUENCY = {0: "off", 1: "weekly", 2: "daily", 3: "external"}
 

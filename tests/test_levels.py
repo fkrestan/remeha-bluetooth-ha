@@ -194,6 +194,56 @@ async def test_independent_blocking_contacts(hass):
         assert contacts() == ["unknown", "unknown"]
 
 
+async def test_read_only_heating_settings(hass):
+    from custom_components.remeha_bluetooth.client import RemehaSession
+
+    keys = ["room_influence", "zone_heat_up_speed", "zone_cool_down_speed",
+            "max_preheat_time", "zone_control_strategy", "building_inertia"]
+    assert set(keys).isdisjoint(TUNER_KEYS)
+    entry = _entry({"mode": "advanced", "allow_write": False, "extras": keys}, model="EHC-08")
+    entry.add_to_hass(hass)
+    client = MagicMock(is_connected=True, disconnect=AsyncMock())
+    session = RemehaSession(client)
+    session.device_model = "EHC-08"
+    # De Dietrich Alezio S R32, EHC-08 1.5.0. CIRCA is zone 1, AP079 is global.
+    replies = {
+        (1, 0x3417, 1): b"\x07", (1, 0x346A, 1): b"\x03", (1, 0x346B, 1): b"\x00",
+        (1, 0x346C, 1): b"\x00\x00", (1, 0x3471, 1): b"\x03", (1, 0x3040, 0): b"\x03",
+    }
+
+    async def fetch(objects):
+        return {k: replies[k] for k in objects if k in replies}, {}
+
+    def sensor(name):
+        return hass.states.get(f"sensor.heat_pump_{name}")
+
+    with patch.object(session, "_fetch_objects", fetch), patch(
+        "custom_components.remeha_bluetooth.coordinator.async_open_session",
+        AsyncMock(return_value=(client, session)),
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert not entry.runtime_data.controls and not entry.runtime_data.climate
+        assert sensor("room_influence").state == "7"
+        assert sensor("zone_heat_up_speed").state == "normal"
+        assert sensor("zone_cool_down_speed").state == "slowest"
+        assert sensor("maximum_preheat_time").state == "0"
+        assert sensor("maximum_preheat_time").attributes["unit_of_measurement"] == "min"
+        assert sensor("zone_control_strategy").state == "outdoor_and_room"
+        assert sensor("building_thermal_inertia").state == "3"
+
+        # The speed scales differ by one. A missing reading must not look like zero.
+        replies[1, 0x346A, 1] = b"\x00"
+        replies[1, 0x346B, 1] = b"\x03"
+        replies[1, 0x346C, 1] = b"\xff\xff"
+        del replies[1, 0x3040, 0]
+        await entry.runtime_data.async_refresh()
+        assert sensor("zone_heat_up_speed").state == "extra_slow"
+        assert sensor("zone_cool_down_speed").state == "faster"
+        assert sensor("maximum_preheat_time").state == "unknown"
+        assert sensor("building_thermal_inertia").state == "unknown"
+
+
 VALUES = {"cop": 4.1, "status_code": 3, "substatus_code": 30,
           "set_dhw_enabled": 1, "set_silent_start": 132, "set_silent_end": 36,
           "set_silent_mode": 0, "set_forced_summer": 0}
