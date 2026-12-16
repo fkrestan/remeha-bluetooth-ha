@@ -181,6 +181,26 @@ async def test_session_decodes_extras():
     assert d["room_temperature"] is None and d["heat_output"] == 1.242
 
 
+async def test_high_resolution_room_temperature():
+    from custom_components.remeha_bluetooth.catalog import BY_KEY, TUNER_KEYS
+
+    # Paired CM030 and CM260 readings on De Dietrich EHC-08 1.5.0.
+    fc = FakeClient({(0x5404, 1): b"\xd7\x00", (0x5434, 1): b"\x9b\x08"})
+    session = RemehaSession(fc)
+    await session.authenticate()
+    high_res = BY_KEY["room_temperature_high_resolution"]
+    assert high_res.key not in TUNER_KEYS and high_res.precision == 2
+    sensors = [BY_KEY["room_temperature"], high_res]
+    values = (await session.read_all(sensors)).values
+    assert values["room_temperature"] == 21.5
+    assert values[high_res.key] == 22.03
+
+    fc.objects[0x5434, 1] = b"\x00\x80"
+    values = (await session.read_all(sensors)).values
+    assert values[high_res.key] is None
+    assert values["room_temperature"] == 21.5
+
+
 async def test_options_simple_and_advanced(hass):
     entry = MockConfigEntry(domain=DOMAIN, unique_id=ADDR, title="Heat pump",
                             data={"address": ADDR, "pin": "123456", "model": "EHC-07"})

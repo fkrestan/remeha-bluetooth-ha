@@ -175,6 +175,9 @@
       "room_temperature": {
         "name": "Room temperature"
       },
+      "room_temperature_high_resolution": {
+        "name": "High-resolution room temperature"
+      },
       "room_setpoint": {
         "name": "Room setpoint"
       },
@@ -740,6 +743,7 @@
         "inverter_temperature": "Inverter temperature (HM094)",
         "zone_flow_setpoint": "Zone flow setpoint (CM070)",
         "room_temperature": "Room temperature (CM030)",
+        "room_temperature_high_resolution": "High-resolution room temperature (CM260)",
         "room_setpoint": "Room setpoint (CM190)",
         "calculated_room_setpoint": "Calculated room setpoint (CM280)",
         "cop_threshold": "Hybrid COP threshold (HM032)",

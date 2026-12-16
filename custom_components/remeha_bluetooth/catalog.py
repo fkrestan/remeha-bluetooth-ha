@@ -56,9 +56,9 @@ _NO_EHC07 = frozenset({"EHC-07"})
 _NO_EHC16 = frozenset({"EHC-16"})
 
 
-def _t(key, name, nl, code, index, sub=0, scale=100, **kw) -> Extra:
+def _t(key, name, nl, code, index, sub=0, scale=100, precision=1, **kw) -> Extra:
     return Extra(key, name, nl, code, index, sub, "i16", scale, "°C", "temperature",
-                 precision=1, **kw)
+                 precision=precision, **kw)
 
 
 def _count(key, name, nl, code, index, sub=0, scale=1, unit=None, dc=None, **kw) -> Extra:
@@ -157,6 +157,8 @@ EXTRAS: tuple[Extra, ...] = (
     Extra("zone_flow_setpoint", "Zone flow setpoint", "Setpunt aanvoer zone", "CM070",
           0x5408, 1, "u16", 100, "°C", "temperature", precision=1),
     _t("room_temperature", "Room temperature", "Kamertemperatuur", "CM030", 0x5404, 1, 10),
+    _t("room_temperature_high_resolution", "High-resolution room temperature",
+       "Kamertemperatuur met hoge resolutie", "CM260", 0x5434, 1, precision=2),
     _t("room_setpoint", "Room setpoint", "Gewenste kamertemperatuur", "CM190", 0x5419, 1, 10),
     _t("calculated_room_setpoint", "Calculated room setpoint", "Berekende kamertemperatuur",
        "CM280", 0x5436, 1),

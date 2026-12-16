@@ -175,6 +175,9 @@
       "room_temperature": {
         "name": "Kamertemperatuur"
       },
+      "room_temperature_high_resolution": {
+        "name": "Kamertemperatuur met hoge resolutie"
+      },
       "room_setpoint": {
         "name": "Gewenste kamertemperatuur"
       },
@@ -740,6 +743,7 @@
         "inverter_temperature": "Invertertemperatuur (HM094)",
         "zone_flow_setpoint": "Setpunt aanvoer zone (CM070)",
         "room_temperature": "Kamertemperatuur (CM030)",
+        "room_temperature_high_resolution": "Kamertemperatuur met hoge resolutie (CM260)",
         "room_setpoint": "Gewenste kamertemperatuur (CM190)",
         "calculated_room_setpoint": "Berekende kamertemperatuur (CM280)",
         "cop_threshold": "COP-drempel hybride (HM032)",
