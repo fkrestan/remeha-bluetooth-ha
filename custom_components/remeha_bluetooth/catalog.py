@@ -22,6 +22,7 @@ from .status import (
     ZONE_ACTIVITY,
     ZONE_CONTROL_STRATEGY,
     ZONE_COOL_DOWN_SPEED,
+    ZONE_FUNCTION,
     ZONE_HEAT_UP_SPEED,
     ZONE_MODE,
 )
@@ -37,7 +38,7 @@ class Extra:
     code: str          # Remeha parameter code shown in the app ("" if none)
     index: int         # CANopen object index
     sub: int = 0
-    vtype: str = "i16"  # i16 | u16 | i8 | u8 | u32 | i32 | bool | enum | time10 | tod
+    vtype: str = "i16"  # i16 | u16 | i8 | u8 | u32 | i32 | bool | yesno | enum | time10 | tod
     scale: float = 1
     unit: str | None = None
     device_class: str | None = None
@@ -142,6 +143,8 @@ EXTRAS: tuple[Extra, ...] = (
        0x5031, 0),
     _t("odu_flow_temperature", "Outdoor unit flow temperature", "Aanvoertemperatuur buitenunit",
        "HM185", 0x435B, 0, unsupported_models=_NO_EHC07),
+    _t("odu_return_temperature", "Outdoor unit return temperature", "Retourtemperatuur buitenunit",
+       "HM186", 0x435C, 0),
     _t("odu_air_temperature", "Outdoor unit air temperature", "Luchttemperatuur buitenunit",
        "HM098", 0x4377, 0, unsupported_models=_NO_EHC07),
     _t("condenser_temperature", "Condenser temperature", "Condensortemperatuur", "",
@@ -156,6 +159,12 @@ EXTRAS: tuple[Extra, ...] = (
        0x4380, 0, diagnostic=True, unsupported_models=_NO_EHC07),
     Extra("zone_flow_setpoint", "Zone flow setpoint", "Setpunt aanvoer zone", "CM070",
           0x5408, 1, "u16", 100, "°C", "temperature", precision=1),
+    _t("zone_outdoor_temperature", "Zone outdoor temperature", "Buitentemperatuur zone",
+       "CM210", 0x542E, 1, precision=2),
+    _t("zone_outdoor_short_average", "Zone outdoor short average", "Kort gemiddelde buitentemperatuur zone",
+       "CM220", 0x542F, 1, precision=2),
+    _t("zone_outdoor_long_average", "Zone outdoor long average", "Lang gemiddelde buitentemperatuur zone",
+       "CM230", 0x5430, 1, precision=2),
     _t("room_temperature", "Room temperature", "Kamertemperatuur", "CM030", 0x5404, 1, 10),
     _t("room_temperature_high_resolution", "High-resolution room temperature",
        "Kamertemperatuur met hoge resolutie", "CM260", 0x5434, 1, precision=2),
@@ -233,6 +242,14 @@ EXTRAS: tuple[Extra, ...] = (
     _count("defrost_duration", "Defrost duration", "Ontdooiduur", "HC010", 0x43C1,
            unit="min", dc="duration", diagnostic=True, unsupported_models=_NO_EHC07),
     # --- settings (read only) ---
+    _enum("zone_function", "Zone function", "Groepsfunctie", "CP020",
+          0x3404, 1, ZONE_FUNCTION, diagnostic=True),
+    Extra("min_zone_flow_setpoint", "Minimum zone flow setpoint", "Minimaal aanvoersetpunt zone",
+          "CP260", 0x3419, 1, "u16", 100, "°C", "temperature", precision=1, diagnostic=True),
+    Extra("neutral_band_high", "Neutral band high hysteresis", "Hysterese neutrale band hoog",
+          "HP088", 0x2358, 0, "u16", 100, "K", None, None, precision=2, diagnostic=True),
+    Extra("neutral_band_low", "Neutral band low hysteresis", "Hysterese neutrale band laag",
+          "HP089", 0x2359, 0, "u16", 100, "K", None, None, precision=2, diagnostic=True),
     Extra("heating_curve_slope", "Heating curve slope", "Stooklijn helling", "CP230",
           0x3416, 1, "u8", 10, None, None, precision=1, diagnostic=True),
     Extra("heating_curve_base", "Heating curve base point", "Stooklijn voetpunt", "CP210",
@@ -254,6 +271,10 @@ EXTRAS: tuple[Extra, ...] = (
     Extra("low_pressure_warning", "Low water pressure warning", "Waarschuwing lage waterdruk",
           "AP058", 0x302B, 0, "u8", 10, "bar", "pressure", precision=1, diagnostic=True),
     # --- on/off ---
+    Extra("zone_on_off_demand", "Zone on/off demand", "Aan/uit-warmtevraag zone", "CM150",
+          0x5415, 1, "yesno", state_class=None, binary=True),
+    Extra("zone_modulating_demand", "Zone modulating demand", "Modulerende warmtevraag zone", "CM160",
+          0x5416, 1, "yesno", state_class=None, binary=True),
     _flag("compressor_running", "Compressor running", "Compressor aan", "HM008", 0x4308,
           dc="running"),
     _flag("compressor_requested", "Compressor requested", "Compressor gevraagd", "HM030", 0x431E),
@@ -439,6 +460,8 @@ def decode_raw(
         return data[0] if len(data) == 1 else None
     if vtype == "bool":
         return data[0] != 0 if len(data) == 1 else None
+    if vtype == "yesno":
+        return bool(data[0]) if len(data) == 1 and data[0] in (0, 1) else None
     if vtype == "enum":
         if len(data) not in (1, 2):
             return None

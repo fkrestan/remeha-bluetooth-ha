@@ -474,6 +474,51 @@
       },
       "building_inertia": {
         "name": "Thermische traagheid gebouw"
+      },
+      "odu_return_temperature": {
+        "name": "Retourtemperatuur buitenunit"
+      },
+      "zone_outdoor_temperature": {
+        "name": "Buitentemperatuur zone"
+      },
+      "zone_outdoor_short_average": {
+        "name": "Kort gemiddelde buitentemperatuur zone"
+      },
+      "zone_outdoor_long_average": {
+        "name": "Lang gemiddelde buitentemperatuur zone"
+      },
+      "zone_function": {
+        "name": "Groepsfunctie",
+        "state": {
+          "disabled": "Uitgeschakeld",
+          "direct": "Direct",
+          "mixing_circuit": "Menggroep",
+          "swimming_pool": "Zwembad",
+          "high_temperature": "Hoge temperatuur",
+          "fan_convector": "Ventilatorconvector",
+          "dhw_tank": "SWW-tank",
+          "electric_dhw": "Elektrisch SWW",
+          "time_program": "Tijdprogramma",
+          "process_heat": "Proceswarmte",
+          "layered_dhw": "Gelaagd SWW",
+          "integrated_dhw": "Interne SWW-boiler",
+          "commercial_dhw": "Commerciële SWW-boiler",
+          "fresh_water_station": "Verswaterstation",
+          "gas_process_heat": "Gasproceswarmte",
+          "external_fresh_water_station": "Extern verswaterstation",
+          "bsb": "BSB",
+          "occupied": "Bezet",
+          "unknown": "Onbekend"
+        }
+      },
+      "min_zone_flow_setpoint": {
+        "name": "Minimaal aanvoersetpunt zone"
+      },
+      "neutral_band_high": {
+        "name": "Hysterese neutrale band hoog"
+      },
+      "neutral_band_low": {
+        "name": "Hysterese neutrale band laag"
       }
     },
     "binary_sensor": {
@@ -512,6 +557,12 @@
       },
       "legionella_overdue": {
         "name": "Anti-legionella te laat"
+      },
+      "zone_on_off_demand": {
+        "name": "Aan/uit-warmtevraag zone"
+      },
+      "zone_modulating_demand": {
+        "name": "Modulerende warmtevraag zone"
       }
     },
     "select": {
@@ -812,7 +863,17 @@
         "dhw_valve_hours": "Uren driewegklep warm water (DC003)",
         "dhw_compressor_starts": "Compressorstarts warm water (DC004)",
         "dhw_compressor_hours": "Draaiuren compressor warm water (DC005)",
-        "dhw_activity": "Activiteit warm water (DM019)"
+        "dhw_activity": "Activiteit warm water (DM019)",
+        "odu_return_temperature": "Retourtemperatuur buitenunit (HM186)",
+        "zone_outdoor_temperature": "Buitentemperatuur zone (CM210)",
+        "zone_outdoor_short_average": "Kort gemiddelde buitentemperatuur zone (CM220)",
+        "zone_outdoor_long_average": "Lang gemiddelde buitentemperatuur zone (CM230)",
+        "zone_function": "Groepsfunctie (CP020)",
+        "min_zone_flow_setpoint": "Minimaal aanvoersetpunt zone (CP260)",
+        "neutral_band_high": "Hysterese neutrale band hoog (HP088)",
+        "neutral_band_low": "Hysterese neutrale band laag (HP089)",
+        "zone_on_off_demand": "Aan/uit-warmtevraag zone (CM150)",
+        "zone_modulating_demand": "Modulerende warmtevraag zone (CM160)"
       }
     }
   }

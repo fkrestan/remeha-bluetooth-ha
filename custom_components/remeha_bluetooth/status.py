@@ -165,6 +165,15 @@ ZONE_ACTIVITY = {
     3: "antilegionella",
 }
 
+# CP020 (0x3404:1) ZoneFunction
+ZONE_FUNCTION = {
+    0: "disabled", 1: "direct", 2: "mixing_circuit", 3: "swimming_pool",
+    4: "high_temperature", 5: "fan_convector", 6: "dhw_tank", 7: "electric_dhw",
+    8: "time_program", 9: "process_heat", 10: "layered_dhw", 11: "integrated_dhw",
+    12: "commercial_dhw", 13: "fresh_water_station", 14: "gas_process_heat",
+    31: "external_fresh_water_station", 200: "bsb", 254: "occupied",
+}
+
 # CP730 has an extra speed at zero; the other five values shift by one.
 ZONE_COOL_DOWN_SPEED = {0: "slowest", 1: "slower", 2: "normal", 3: "faster", 4: "fastest"}
 ZONE_HEAT_UP_SPEED = {0: "extra_slow", **{i + 1: v for i, v in ZONE_COOL_DOWN_SPEED.items()}}

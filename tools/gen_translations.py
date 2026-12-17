@@ -99,6 +99,16 @@ for _l in CONTROL_STATES.values():
 
 ENUM_STATES = {
     "en": {
+        "zone_function": {
+            "disabled": "Disabled", "direct": "Direct", "mixing_circuit": "Mixing circuit",
+            "swimming_pool": "Swimming pool", "high_temperature": "High temperature",
+            "fan_convector": "Fan convector", "dhw_tank": "DHW tank", "electric_dhw": "Electric DHW",
+            "time_program": "Time program", "process_heat": "Process heat", "layered_dhw": "Layered DHW",
+            "integrated_dhw": "Integrated DHW tank", "commercial_dhw": "Commercial DHW tank",
+            "fresh_water_station": "Fresh water station", "gas_process_heat": "Gas process heat",
+            "external_fresh_water_station": "External fresh water station", "bsb": "BSB",
+            "occupied": "Occupied", "unknown": "Unknown",
+        },
         "zone_cool_down_speed": {
             "slowest": "Slowest", "slower": "Slower", "normal": "Normal",
             "faster": "Faster", "fastest": "Fastest", "unknown": "Unknown",
@@ -150,6 +160,16 @@ ENUM_STATES = {
         },
     },
     "nl": {
+        "zone_function": {
+            "disabled": "Uitgeschakeld", "direct": "Direct", "mixing_circuit": "Menggroep",
+            "swimming_pool": "Zwembad", "high_temperature": "Hoge temperatuur",
+            "fan_convector": "Ventilatorconvector", "dhw_tank": "SWW-tank", "electric_dhw": "Elektrisch SWW",
+            "time_program": "Tijdprogramma", "process_heat": "Proceswarmte", "layered_dhw": "Gelaagd SWW",
+            "integrated_dhw": "Interne SWW-boiler", "commercial_dhw": "Commerciële SWW-boiler",
+            "fresh_water_station": "Verswaterstation", "gas_process_heat": "Gasproceswarmte",
+            "external_fresh_water_station": "Extern verswaterstation", "bsb": "BSB",
+            "occupied": "Bezet", "unknown": "Onbekend",
+        },
         "zone_cool_down_speed": {
             "slowest": "Langzaamst", "slower": "Langzamer", "normal": "Normaal",
             "faster": "Sneller", "fastest": "Snelst", "unknown": "Onbekend",

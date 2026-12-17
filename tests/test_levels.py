@@ -194,6 +194,58 @@ async def test_independent_blocking_contacts(hass):
         assert contacts() == ["unknown", "unknown"]
 
 
+async def test_heating_demand_and_regulation(hass):
+    from custom_components.remeha_bluetooth.client import RemehaSession
+    from tests.test_flow_and_sensors import FakeClient
+
+    # De Dietrich Alezio S R32, EHC-08 1.5.0: demand with compressor stopped.
+    client = FakeClient({
+        (0x300F, 0): b"EHC-08\x00", (0x4308, 0): b"\x00", (0x431E, 0): b"\x01",
+        (0x5415, 1): b"\x00", (0x5416, 1): b"\x01", (0x542E, 1): b"\xe6\x00",
+        (0x542F, 1): b"\x96\x00", (0x5430, 1): b"\x2e\x00", (0x435C, 0): b"\x2e\x09",
+        (0x2358, 0): b"\x00\x00", (0x2359, 0): b"\xc8\x00", (0x3404, 1): b"\x01",
+        (0x3419, 1): b"\xd0\x07",
+    })
+    keys = ["zone_on_off_demand", "zone_modulating_demand", "zone_outdoor_temperature",
+            "zone_outdoor_short_average", "zone_outdoor_long_average", "odu_return_temperature",
+            "neutral_band_high", "neutral_band_low", "zone_function", "min_zone_flow_setpoint"]
+    assert set(keys).isdisjoint(TUNER_KEYS)
+    entry = _entry({"mode": "advanced", "allow_write": False,
+                    "extras": keys + ["compressor_requested", "compressor_running"]}, model="EHC-08")
+    entry.add_to_hass(hass)
+    session = RemehaSession(client)
+    await session.authenticate()
+    ble = MagicMock(is_connected=True, disconnect=AsyncMock())
+    with patch("custom_components.remeha_bluetooth.coordinator.async_open_session",
+               AsyncMock(return_value=(ble, session))):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert not entry.runtime_data.controls and not entry.runtime_data.climate
+        def sensor(name):
+            return hass.states.get(f"sensor.heat_pump_{name}")
+
+        assert hass.states.get("binary_sensor.heat_pump_zone_on_off_demand").state == "off"
+        assert hass.states.get("binary_sensor.heat_pump_zone_modulating_demand").state == "on"
+        assert hass.states.get("binary_sensor.heat_pump_compressor_requested").state == "on"
+        assert hass.states.get("binary_sensor.heat_pump_compressor_running").state == "off"
+        assert sensor("zone_function").state == "direct"
+        for name, value in [("zone_outdoor_temperature", 2.3), ("zone_outdoor_short_average", 1.5),
+                            ("zone_outdoor_long_average", 0.46), ("outdoor_unit_return_temperature", 23.5),
+                            ("minimum_zone_flow_setpoint", 20)]:
+            assert float(sensor(name).state) == value
+        for side, value in [("high", 0), ("low", 2)]:
+            state = sensor(f"neutral_band_{side}_hysteresis")
+            assert float(state.state) == value and state.attributes["unit_of_measurement"] == "K"
+
+        client.objects[0x5416, 1] = b"\xff"
+        client.objects[0x542E, 1] = b"\x83\xff"
+        client.objects[0x435C, 0] = b"\x00\x80"
+        await entry.runtime_data.async_refresh()
+        assert hass.states.get("binary_sensor.heat_pump_zone_modulating_demand").state == "unknown"
+        assert float(sensor("zone_outdoor_temperature").state) == -1.25
+        assert sensor("outdoor_unit_return_temperature").state == "unknown"
+
+
 async def test_read_only_heating_settings(hass):
     from custom_components.remeha_bluetooth.client import RemehaSession
 
